@@ -5,7 +5,7 @@ import {projects} from '../../data';
 export function getStaticPaths(){return projects.map(p=>({params:{slug:p.slug},props:{p}}))}
 const {p}=Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '') + '/';
-const repositories: Record<string,string> = {'vin-checker':'https://github.com/vertex34212/Vin-Checker','it-ticket-manager':'https://github.com/vertex34212/IT-Ticket-Manager'};
+const repositories: Record<string,string> = {'it-ticket-manager':'https://github.com/vertex34212/IT-Ticket-Manager'};
 const vinSources = import.meta.glob('../../vin-source/*.py', {query:'?raw', import:'default', eager:true}) as Record<string,string>;
 const sourceFiles = import.meta.glob('../../practice/*.{cpp,h}', {query:'?raw', import:'default', eager:true}) as Record<string,string>;
 const files = Object.entries(sourceFiles).map(([path, content])=>({name:path.split('/').pop()!,content})).sort((a,b)=>a.name.localeCompare(b.name));
